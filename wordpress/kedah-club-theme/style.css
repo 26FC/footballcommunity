@@ -1,0 +1,131 @@
+/*
+Theme Name:        Kedah Club
+Theme URI:         https://example.com/kedah-club-theme
+Description:       Dark, Football Manager-style theme for the Kedah Club Manager plugin. Shows the club app on the front page, with matching blog, pages, login-friendly header and WooCommerce styling.
+Version:           1.1.0
+Requires at least: 6.0
+Requires PHP:      7.4
+Author:            Kedah Club
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       kedah-club-theme
+Tags:              dark, sports, one-column, custom-menu, custom-logo, featured-images, block-styles, wide-blocks
+*/
+
+:root{color-scheme:dark;--bg:#15171c;--p1:#1e2128;--p2:#262a33;--p3:#2f3440;--line:#343a46;--ink:#eceef2;--mute:#9aa2b0;--c1:#f5c400;--c2:#fff;--on1:#111;--good:#3fb950;--bad:#f0605a;--warn:#e3b341;--r:6px;--w:1080px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--c1);text-underline-offset:2px}
+a:hover{color:#fff}
+img{max-width:100%;height:auto}
+h1,h2,h3,h4,h5,h6{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.2;margin:1.4em 0 .5em;letter-spacing:.01em}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:clamp(22px,4vw,30px)}h3{font-size:21px}
+p,ul,ol,blockquote,table,pre,figure{margin:0 0 1.1em}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+blockquote{border-left:3px solid var(--c1);padding:.2em 0 .2em 1em;color:var(--mute)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--p1);border-radius:4px}
+code{padding:.1em .35em}pre{padding:14px;overflow:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c1);outline-offset:1px}
+button,.button,input[type=submit],.wp-block-button__link,.btn{display:inline-flex;align-items:center;gap:6px;font:600 15px/1 Barlow,sans-serif;padding:12px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,.button:hover,.btn:hover{background:var(--p3);color:var(--ink)}
+.btn-pri,input[type=submit],.wp-block-button__link,.button.alt,.woocommerce a.button.alt,.woocommerce button.button.alt{background:var(--c1);border-color:var(--c1);color:var(--on1)}
+.btn-pri:hover,input[type=submit]:hover{filter:brightness(1.1);color:var(--on1)}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+.skip-link:focus{position:fixed;left:8px;top:8px;z-index:100;width:auto;height:auto;clip:auto;background:var(--p2);padding:10px 14px}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #22262e}
+.site-head .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 22px/1.05 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.brand img{max-height:40px;width:auto}
+.brand small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+.nav a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font:700 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:3px solid transparent}
+.nav a:hover,.nav .current-menu-item>a{color:var(--c1);border-bottom-color:var(--c1)}
+.nav .sub-menu{display:none}
+.acct{display:flex;gap:6px;align-items:center}
+.acct .btn{padding:10px 14px;border-radius:0;font:700 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.menu-toggle{display:none;margin-left:auto;padding:9px 12px}
+@media(max-width:820px){
+  .menu-toggle{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#0f1115;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 12px 12px}
+  .nav.open{display:flex}
+  .nav ul{flex-direction:column}
+  .acct{padding-top:8px}
+}
+
+/* Layout */
+.site-main{max-width:var(--w);margin:0 auto;padding:24px 16px 48px}
+.narrow{max-width:760px;margin:0 auto}
+.page-head{margin:8px 0 20px}
+.page-head h1{margin:0}
+.page-head p{color:var(--mute);margin:.3em 0 0}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.post-card{display:flex;flex-direction:column;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.post-card .thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.post-card .body{padding:16px 18px 18px}
+.post-card h2{font-size:22px;margin:0 0 6px}
+.post-card h2 a{color:var(--ink);text-decoration:none}
+.post-card h2 a:hover{color:var(--c1)}
+.meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+.entry-content>*{max-width:760px}
+.entry-content .alignwide{max-width:1080px}
+.entry-content .alignfull{max-width:none;margin-left:-16px;margin-right:-16px}
+.entry-content .alignleft{float:left;margin:0 1.2em 1em 0}.entry-content .alignright{float:right;margin:0 0 1em 1.2em}.aligncenter{margin-left:auto;margin-right:auto;display:block}
+.wp-caption-text,figcaption{color:var(--mute);font-size:14px;text-align:center}
+.pagination,.nav-links{display:flex;gap:8px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.page-numbers{padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.page-numbers.current{background:var(--c1);border-color:var(--c1)}
+.post-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.tags a{display:inline-block;background:var(--p2);border-radius:14px;padding:2px 10px;margin:0 4px 4px 0;font-size:14px;color:var(--ink);text-decoration:none}
+
+/* Hero (front page without the app) */
+.hero{background:linear-gradient(135deg,#0f3d1f,#15171c 65%);border:1px solid var(--line);border-radius:var(--r);padding:36px 28px;margin-bottom:24px}
+.hero h1{margin:0 0 8px}
+.hero p{color:#cfd5de;font-size:18px;max-width:640px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* Comments */
+.comment-list{list-style:none;padding:0}
+.comment-list .children{list-style:none;padding-left:20px}
+.comment-body{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.comment-meta{font-size:14px;color:var(--mute)}
+.comment-author img{border-radius:50%;vertical-align:middle;margin-right:8px}
+.comment-form label{display:block;font-weight:600;margin-bottom:4px}
+.comment-form input[type=text],.comment-form input[type=email],.comment-form input[type=url],.comment-form textarea{width:100%}
+
+/* Search */
+.search-form{display:flex;gap:8px}.search-form input[type=search]{flex:1}
+
+/* Footer */
+.site-foot{border-top:1px solid var(--line);background:#0f1115;color:var(--mute);font-size:14px}
+.site-foot .in{max-width:var(--w);margin:0 auto;padding:22px 16px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.site-foot a{color:var(--mute)}
+.site-foot ul{list-style:none;margin:0;padding:0;display:flex;gap:14px;flex-wrap:wrap}
+.widget-area{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:var(--w);margin:0 auto;padding:24px 16px 0}
+.widget-title{font-size:16px;color:var(--ink);margin-top:0}
+
+/* Embedded app (shortcode) */
+.kc-embed iframe{background:var(--bg)}
+
+/* WooCommerce */
+.woocommerce .woocommerce-message,.woocommerce .woocommerce-info,.woocommerce .woocommerce-error{background:var(--p1);color:var(--ink);border-top-color:var(--c1)}
+.woocommerce table.shop_table,.woocommerce-checkout #payment{background:var(--p1);border-color:var(--line);color:var(--ink)}
+.woocommerce table.shop_table td,.woocommerce table.shop_table th{border-color:var(--line)}
+.woocommerce-checkout #payment div.payment_box{background:var(--p2);color:var(--ink)}
+.woocommerce-checkout #payment div.payment_box::before{border-bottom-color:var(--p2)}
+.woocommerce form .form-row input.input-text,.woocommerce form .form-row textarea,.select2-container .select2-selection{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.select2-dropdown{background:var(--p1);color:var(--ink);border-color:var(--line)}
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button{background:var(--p2);color:var(--ink);border-radius:var(--r)}
+.woocommerce a.button:hover,.woocommerce button.button:hover{background:var(--p3);color:var(--ink)}
+.woocommerce-MyAccount-navigation ul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:6px}
+.woocommerce-MyAccount-navigation a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.woocommerce-MyAccount-navigation .is-active a{background:var(--c1);border-color:var(--c1)}
+.woocommerce span.onsale{background:var(--c1)}
+.woocommerce ul.products li.product .price,.woocommerce div.product p.price{color:var(--good)}
+.kc-thanks{margin:20px 0}
