@@ -14,6 +14,8 @@ A Football Manager-style club web app built on real Malaysian football. Part of 
 |---|---|
 | `index.html` | The whole app in one file (built) |
 | `src/` | Source: page shell and styles (`head-app.html`), player data (`data.js`, `nt.js`), app code (`app.js`, `cm.js` Community, `hm.js` home page, `lg.js` AI logo ideas) |
+| `src/web.js` | Website version: logins and shared data through Supabase (only active on the website, not inside Claude) |
+| `supabase/setup.sql` | One-time database setup for Supabase |
 | `build.py` | Rebuilds `index.html` from `src/` |
 | `wordpress/` | WordPress plugin + theme version (on hold) and `build_wp.py` to refresh its assets from `src/` |
 
@@ -25,7 +27,7 @@ python3 build.py
 
 ## Running it
 
-The live app runs inside Claude, where shared data (club records, members, Community, votes) and the AI features are provided by Claude. Opened anywhere else (for example GitHub Pages), `index.html` still works but saves everything on the visitor's own device only.
+Inside Claude, shared data and AI features come from Claude. On the website (GitHub Pages), logins and shared data come from Supabase: run `supabase/setup.sql` once, put the project's anon key in `src/web.js`, and rebuild. AI features (logo ideas, transfer agent) are only available inside Claude.
 
 ## Live site
 

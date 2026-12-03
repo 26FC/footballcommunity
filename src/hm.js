@@ -149,3 +149,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sqrm],[dat
   if(!b.dataset.sure){b.dataset.sure='1';b.textContent=b.dataset.sqrm?'Remove?':'Tap again to remove';b.classList.add('sure');return}
   let id=b.dataset.sqrm;if(!id){const p=team().players.find(x=>x.srcKey===b.dataset.sqrmk);id=p&&p.id}if(id)sqRemove(id)},true);
 (()=>{const st=document.createElement('style');st.textContent='.sqx{background:none;border:0;color:var(--mute);font-size:18px;line-height:1;padding:2px 8px;min-height:0;border-radius:4px;cursor:pointer}.sqx:hover{color:#fff;background:#5a1d1d}.sqx.sure{font-size:12px;color:#fff;background:#b42318;font-weight:700}@media(max-width:640px){.tbl .xs{display:none}}';document.head.appendChild(st)})();
+
+if(typeof KC_WEB!=='undefined'&&KC_WEB)KC_WEB.ui={openModal,closeModal,toast,$};
