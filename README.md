@@ -26,3 +26,8 @@ python3 build.py
 ## Running it
 
 The live app runs inside Claude, where shared data (club records, members, Community, votes) and the AI features are provided by Claude. Opened anywhere else (for example GitHub Pages), `index.html` still works but saves everything on the visitor's own device only.
+
+## Live site
+
+Published with GitHub Pages from the `main` branch: https://thebandit10.github.io/footballcommunity/
+Every change made to the app in Claude is pushed here too.
