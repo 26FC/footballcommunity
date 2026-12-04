@@ -1703,7 +1703,7 @@ function effList(){const s=(D&&D.updated||'')+'|'+((D&&D.edits)||[]).length+'|'+
 function effList0(){const E={};for(const e of (D&&D.edits)||[])E[e.key]=e;const out=[],fa=MSL.find(c=>c.free);for(const p of (D&&D.dbPlayers)||[])out.push([club(p.club)||fa,{...p,age:p.dob?ageOf(p.dob):null,custom:true}]);for(const c0 of MSL){const c=club(c0.id)||c0;for(const o of c0.players){const e=E[o.key];if(!e){o.origDob=o.dob;out.push([c,o]);continue}const p={...o,...e,key:o.key,origDob:o.dob};if(e.dob)p.age=ageOf(e.dob);p.edited=true;out.push([e.club&&club(e.club)||c,p])}}return out}
 const findKey=k=>{const l=effList();if(!EFFK){EFFK=new Map();for(const x of l)EFFK.set(x[1].key,x)}return EFFK.get(k)};
 const inSquad=p=>team().players.some(x=>x.srcKey?x.srcKey===p.key:x.name===p.name);
-const fromList=(c,p)=>({srcKey:p.key,name:p.name,num:p.num,pos:p.pos,nat:p.nat||'',nat2:p.nat2||null,detail:p.detail||null,dob:p.dob||null,age0:p.dob?null:p.age,ageSrc:c.free?'Transfermarkt':'FotMob',from:c.free?'Free agent':c.name,value:p.value||null});
+const fromList=(c,p)=>({srcKey:p.key,name:p.name,num:p.num,pos:p.pos,nat:p.nat||'',detail:p.detail||null,dob:p.dob||null,age0:p.dob?null:p.age,ageSrc:c.free?'Transfermarkt':'FotMob',from:c.free?'Free agent':c.name,value:p.value||null});
 const valTxt=v=>!v?'–':String(v).startsWith('~')?'≈ '+String(v).slice(1):String(v);
 const kind=n=>n==='MAS'?'loc':n?'for':'unk';
 const fitsKind=(n,k)=>{const t=kind(n);return t===k||t==='unk'};
@@ -2091,13 +2091,12 @@ function editHTML(p,clubSel){const intl=p.nat&&p.nat!=='MAS';return`<form id="ef
   <label class="fld"><span>Detailed position</span><input id="e_det" value="${esc(p.detail||'')}" maxlength="30" placeholder="e.g. Left Winger" autocomplete="off"></label>
   <div class="fld full"><span>Player type</span><div class="seg"><button type="button" data-ptype="loc" class="${intl?'':'on'}">Local (Malaysian)</button><button type="button" data-ptype="for" class="${intl?'on':''}">International</button></div></div>
   <label class="fld" id="f_natw" ${intl?'':'hidden'}><span>Nationality</span><select id="f_nat">${natOpts(p.nat,'Choose country…')}</select></label>
-  <label class="fld"><span>Second nationality</span><select id="e_nat2">${natOpts(p.nat2,'None').replace('</option>',`</option><option value="MAS" ${p.nat2==='MAS'?'selected':''}>Malaysia</option>`)}</select></label>
   <label class="fld"><span>Date of birth</span><input id="e_dob" type="date" value="${esc(p.dob||'')}"></label>
   <label class="fld"><span>Market value (€)</span><input id="e_val" value="${esc(String(p.value||'').replace(/^[~€]+/,'').replace('€',''))}" maxlength="12" placeholder="e.g. 150k or 1.2M" autocomplete="off"></label>
   ${clubSel?`<label class="fld"><span>Club</span><select id="e_club">${allClubs().slice().sort((x,y)=>x.free?1:y.free?-1:String(x.name).localeCompare(String(y.name))).map(c=>`<option value="${c.id}" ${clubSel===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
   <div class="row full"><button class="btn pri" type="submit">Save changes</button><button class="btn" type="button" data-close>Cancel</button></div><p class="err full" id="pferr"></p></form>`}
 function editRead(){const name=$('f_name').value.trim();if(!name){$('pferr').textContent='Enter a name.';return null}const intl=!$('f_natw').hidden,nat=intl?$('f_nat').value:'MAS';if(intl&&!nat){$('pferr').textContent='Choose the player\'s country.';return null}
-  return{name,num:$('e_num').value===''?null:+$('e_num').value,pos:$('f_pos').value,detail:$('e_det').value.trim()||null,nat,nat2:$('e_nat2').value||null,dob:$('e_dob').value||null,...(()=>{const r=$('e_val')&&$('e_val').value.trim().replace(/[€\s,]/g,'');if(!r)return{};const m=r.match(/^(\d+(?:\.\d+)?)([kKmM]?)$/);if(!m)return{};return{value:'€'+m[1]+(m[2]||'k').toLowerCase().replace('m','M')}})()}}
+  return{name,num:$('e_num').value===''?null:+$('e_num').value,pos:$('f_pos').value,detail:$('e_det').value.trim()||null,nat,nat2:null,dob:$('e_dob').value||null,...(()=>{const r=$('e_val')&&$('e_val').value.trim().replace(/[€\s,]/g,'');if(!r)return{};const m=r.match(/^(\d+(?:\.\d+)?)([kKmM]?)$/);if(!m)return{};return{value:'€'+m[1]+(m[2]||'k').toLowerCase().replace('m','M')}})()}}
 function newListPlayer(cid){const cl=allClubs().filter(c=>!c.free);
   openModal('Add player to list',editHTML({name:'',num:null,pos:'MF',nat:'MAS'},cid||(cl[cl.length-1]||{}).id||'c1').replace('Save changes','Add to player list'),'Player list',ME.c1);
   $('ef').onsubmit=e=>{e.preventDefault();const v=editRead();if(!v)return;D.dbPlayers=D.dbPlayers||[];const key='x'+uid('');D.dbPlayers.push({key,...v,club:$('e_club').value});persist();closeModal();render();toast(`${v.name} added to the player list`);if(cid)clubView(cid)}}
@@ -2306,7 +2305,7 @@ BUYING CLUB: ${team().name}, ${team().fan?'a team run by a fan of a Kedah club, 
 
 SELLING CLUB: ${c.name}. Their listed squad has ${sell.length} players, ${same} of them in this player's position.
 
-PLAYER: ${p.name}. Position: ${p.detail||POSN[p.pos]}. Nationality: ${NATN[p.nat]||p.nat||'not listed'}${p.nat2?' (also '+(NATN[p.nat2]||p.nat2)+')':''}. Age: ${p.age??'not listed'}. Shirt number at his club: ${p.num??'not listed'} (low numbers often belong to first-choice players).
+PLAYER: ${p.name}. Position: ${p.detail||POSN[p.pos]}. Nationality: ${NATN[p.nat]||p.nat||'not listed'}. Age: ${p.age??'not listed'}. Shirt number at his club: ${p.num??'not listed'} (low numbers often belong to first-choice players).
 Previous offers from ${team().name} for him this season: ${prev.length?prev.map(o=>`${o.terms.type}, fee ${o.terms.fee}, wage ${o.terms.wage}/month, ${o.terms.years} yr, ${o.status}`).join('; '):'none'}. Repeated low offers annoy clubs. After ${MAXTRY} rejections talks end for the season (this is offer ${prev.filter(o=>o.status==='rejected').length+1}).
 
 OFFER (Malaysian ringgit): ${t.type==='loan'?`Loan until the end of the season, loan fee RM ${t.fee}`:`Permanent transfer, fee RM ${t.fee}`}. Wage RM ${t.wage} per month. Contract ${t.years} year(s). Promised role: ${t.role}.${t.msg?` Message from the manager to the player: "${t.msg.slice(0,500)}"`:''}
@@ -2318,7 +2317,7 @@ function recPrompt(c,p,type){const r=record(played()),prev=offersFor(p.key).filt
   return`You advise the manager of ${team().name}, ${team().fan?'a fan-run team':'a club based in Kedah, Malaysia'}, in the Malaysia Super League 2026-27 season. Suggest a REALISTIC transfer offer for this player that has a fair chance of being accepted by both his club and the player, without overpaying. Use your own knowledge of the player, his club and typical fees and wages for players like him if you have it; otherwise reason from the data. All amounts in Malaysian ringgit; wage is per month.
 
 Our club: ${squadContext(p.pos)}
-Player: ${p.name}, ${p.detail||POSN[p.pos]}, nationality ${NATN[p.nat]||p.nat||'not listed'}${p.nat2?' / '+(NATN[p.nat2]||p.nat2):''}, age ${p.age??'not listed'}, shirt number ${p.num??'not listed'} at ${c.name}.
+Player: ${p.name}, ${p.detail||POSN[p.pos]}, nationality ${NATN[p.nat]||p.nat||'not listed'}, age ${p.age??'not listed'}, shirt number ${p.num??'not listed'} at ${c.name}.
 Previous offers this season: ${prev.length?prev.map(o=>`${o.terms.type} fee ${o.terms.fee}, wage ${o.terms.wage}, ${o.terms.years} yr: ${o.status}`).join('; '):'none'}.
 The manager wants a ${type==='loan'?'LOAN until the end of the season, so suggest a loan fee':'PERMANENT transfer, so suggest a transfer fee'}. Keep that deal type. The player is under contract at ${c.name}, so the fee must be a realistic positive amount the club would accept, never 0.
 
