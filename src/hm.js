@@ -168,3 +168,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-navmore],.
  .side button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .side button.on{box-shadow:inset 0 -3px 0 var(--c1)!important;background:transparent!important;color:var(--ink)}
 }`;document.head.appendChild(st)})();
+/* ---------- tap the club logo/name at the top to go Home ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('header.top .tclub');if(!t)return;e.stopPropagation();closeModal();page=pagesNow()[0][0];render();const m=$('main');if(m)m.scrollTop=0},true);
+(()=>{const st=document.createElement('style');st.textContent='header.top .tclub{cursor:pointer}';document.head.appendChild(st)})();
