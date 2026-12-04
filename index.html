@@ -257,7 +257,7 @@ td.click{cursor:pointer;text-decoration:underline;text-decoration-color:#555;tex
 /* ---------- Web version: shared data and logins through Supabase (only when not running inside Claude) ---------- */
 const KC_SUPA={url:'https://ysshkejusoigdqkzlcrt.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzc2hrZWp1c29pZ2Rxa3psY3J0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDMzOTEsImV4cCI6MjExMTg3OTM5MX0.qE7sSASQq3mLkgjZI2hV_HsDU48cpBLFFtqdGePL8XY',hosts:['thebandit10.github.io']};
 const KC_WEB=(()=>{
-  const onWeb=!window.claude&&(KC_SUPA.hosts.includes(location.hostname)||/[?&]web=1\b/.test(location.search));
+  const onWeb=!window.claude&&(/^https?:$/.test(location.protocol)||/[?&]web=1\b/.test(location.search));
   if(!onWeb||!/^ey/.test(KC_SUPA.key))return null;
   let sb=null,user=null,admin=false,ready=null;const subs=new Map();let ch=null;
   const load=()=>ready||(ready=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=async()=>{try{
