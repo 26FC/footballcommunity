@@ -151,3 +151,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sqrm],[dat
 (()=>{const st=document.createElement('style');st.textContent='.sqx{background:none;border:0;color:var(--mute);font-size:18px;line-height:1;padding:2px 8px;min-height:0;border-radius:4px;cursor:pointer}.sqx:hover{color:#fff;background:#5a1d1d}.sqx.sure{font-size:12px;color:#fff;background:#b42318;font-weight:700}@media(max-width:640px){.tbl .xs{display:none}}';document.head.appendChild(st)})();
 
 if(typeof KC_WEB!=='undefined'&&KC_WEB)KC_WEB.ui={openModal,closeModal,toast,$};
+/* ---------- phone tab bar: 4 tabs + More ---------- */
+ICONS.more='M4 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M16 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-navmore],.navsheet [data-go]');if(!b)return;e.stopPropagation();
+  if(b.dataset.navmore!==undefined){const L=pagesNow().filter(x=>x[0]!=='lineup').slice(4);openModal('More',`<div class="navsheet">${L.map(([k,l])=>`<button data-go="${k}" class="${page===k?'on':''}">${ico(k)}<span>${l}</span></button>`).join('')}</div>`,'Menu');return}
+  closeModal();page=b.dataset.go;render();const m=$('main');if(m)m.scrollTop=0},true);
+(()=>{const st=document.createElement('style');st.textContent=`.side .navmore{display:none}
+.navsheet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}
+.navsheet button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;background:var(--p2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:600;font-size:13px;min-height:0}
+.navsheet button.on{border-color:var(--c1);box-shadow:inset 0 -3px 0 var(--c1)}
+@media(max-width:760px){
+ #app{grid-template-rows:58px minmax(0,1fr)!important}
+ .side{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible!important;padding:0 0 env(safe-area-inset-bottom)!important;border:0!important;border-top:1px solid var(--line)!important;background:#121419}
+ .side .xtra{display:none!important}
+ .side button,.side .navmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto!important;height:60px!important;padding:4px 2px!important;font-size:11px!important;min-width:0}
+ .side button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .side button.on{box-shadow:inset 0 3px 0 var(--c1)!important;background:transparent!important;color:var(--ink)}
+ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}`;document.head.appendChild(st)})();
