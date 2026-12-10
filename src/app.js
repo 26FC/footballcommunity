@@ -438,7 +438,7 @@ function playerModal(id){const p=P(id);if(!p)return;const s=pstats()[id]||{apps:
   
   ${admin()?`<div class="row"><button class="btn" data-editp="${esc(id)}">Edit player</button><button class="btn danger" data-delp="${esc(id)}">Remove from squad</button></div>`:''}`,`${esc(p.pos)} · ${esc(D.name)}`,ME.c1)}
 function mslModal(key){const f=findKey(key);if(!f)return;const[c,p]=f,inSq=inSquad(p);
-  openModal(p.name,`<div class="kv"><span>Club</span><b><a class="plk" data-viewclub="${esc(c.id)}">${c.free?'Free agent (no club)':esc(c.name)}</a></b>${c.free?'':`<span>Shirt number</span><b>${p.num??'–'}</b>`}<span>Position</span><b>${esc(p.detail||POSN[p.pos])}</b><span>Nationality</span><b>${p.nat?natLink(p.nat,NATN[p.nat]||p.nat):'Not listed'}</b>${p.since?`<span>Free agent since</span><b>${fmtD(p.since,{day:'numeric',month:'short',year:'numeric'})}</b>`:''}${p.value?`<span>Market value</span><b>${esc(valTxt(p.value))}${String(p.value).startsWith('~')?' <small class="mute">estimate</small>':''}</b>`:''}<span>Date of birth</span><b>${p.dob?dobTxt(p):'Not listed'}</b><span>Age</span><b>${p.age??'Not listed'}</b></div>${admin()||fanMode()?`<div class="row">${actBtn(c,p,false)}${inSq?`<button class="btn danger" data-sqrmk="${esc(key)}">Remove from squad</button>`:''}${admin()?`<button class="btn" data-editmsl="${esc(key)}">Edit player</button>`:''}</div>${!c.free&&!c.own&&canOffer()?offerHistory(key):''}`:''}`,`${esc(p.detail||p.pos)} · ${c.free?'Free agent':esc(c.name)}`,c.c1)}
+  openModal(p.name,`<div class="kv"><span>Club</span><b><a class="plk" data-viewclub="${esc(c.id)}">${c.free?'Free agent (no club)':esc(c.name)}</a></b>${c.free?'':`<span>Shirt number</span><b>${p.num??'–'}</b>`}<span>Position</span><b>${esc(p.detail||POSN[p.pos])}</b><span>Nationality</span><b>${p.nat?natLink(p.nat,NATN[p.nat]||p.nat):'Not listed'}</b>${p.since?`<span>Free agent since</span><b>${fmtD(p.since,{day:'numeric',month:'short',year:'numeric'})}</b>`:''}${p.value?`<span>Market value</span><b>${esc(valTxt(p.value))}${String(p.value).startsWith('~')?' <small class="mute">estimate</small>':''}</b>`:''}<span>Date of birth</span><b>${p.dob?dobTxt(p):'Not listed'}</b><span>Age</span><b>${p.age??'Not listed'}</b></div>${admin()||fanMode()?`<div class="row">${actBtn(c,p,false)}${inSq?`<button class="btn danger" data-sqrmk="${esc(key)}">Remove from squad</button>`:''}${admin()?`<button class="btn" data-editmsl="${esc(key)}">Edit player</button>`:''}<button class="btn" data-scout="${esc(key)}">Scout</button></div><div id="scout_out">${scoutCached(key)?scoutHTML(scoutCached(key)):''}</div>${!c.free&&!c.own&&canOffer()?offerHistory(key):''}`:''}`,`${esc(p.detail||p.pos)} · ${c.free?'Free agent':esc(c.name)}`,c.c1)}
 function pfRead(){const name=$('f_name').value.trim();if(!name){$('pferr').textContent='Enter a name.';return null}const intl=$('f_natw')&&!$('f_natw').hidden,nat=intl?$('f_nat').value:'MAS';if(intl&&!nat){$('pferr').textContent='Choose the player\'s country.';return null}return{name,pos:$('f_pos').value,nat}}
 function pfHTML(p,btn){return`<form id="pf" class="frm"><label class="fld"><span>Name</span><input id="f_name" value="${esc(p.name)}" maxlength="50" required autocomplete="off"></label>
   <label class="fld"><span>Position</span><select id="f_pos">${Object.entries(POSN).map(([k,v])=>`<option value="${k}" ${p.pos===k?'selected':''}>${v}</option>`).join('')}</select></label>
@@ -788,6 +788,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 for(const [k,t,s] of [['myteam','My team','Your own squad'],['fclub','Club Info','Your team\'s name and logo'],['lineup','My line-up','Your starting XI']]){const f=VIEWS[k];VIEWS[k]=function(){return fanMode()&&!isTop()?lockedView(t,s):f.call(this)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-memtab]');if(!b)return;e.stopPropagation();memTab=b.dataset.memtab;memDetail=null;render()},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-slrm]');if(!b)return;e.stopPropagation();F.shortlist=(F.shortlist||[]).filter(x=>x.k!==b.dataset.slrm);saveFan();render()},true);
+/* ---------- Scout report (Football Manager style, one short quick call per player, cached 14 days) ---------- */
+const SCK='kc-scout-v1';let SCOUT=null;
+function scoutStore(){if(!SCOUT){try{SCOUT=JSON.parse(localStorage.getItem(SCK)||'{}')}catch(e){SCOUT={}}}return SCOUT}
+function scoutCached(k){const r=scoutStore()[k];return r&&Date.now()-r.at<14*864e5?r.r:null}
+function scoutSave(k,r){const S=scoutStore();S[k]={r,at:Date.now()};const ks=Object.keys(S);if(ks.length>150)ks.sort((a,b)=>S[a].at-S[b].at).slice(0,ks.length-150).forEach(x=>delete S[x]);try{localStorage.setItem(SCK,JSON.stringify(S))}catch(e){}}
+const scStars=n=>{n=Math.max(0,Math.min(5,Math.round((+n||0)*2)/2));return`<span class="scst" aria-label="${n} out of 5 stars">${[1,2,3,4,5].map(i=>`<i class="${n>=i?'f':n>=i-.5?'h':''}"></i>`).join('')}</span>`};
+function scoutHTML(r){const rec=['Sign','Consider','Avoid'].includes(r.rec)?r.rec:'Consider',L=a=>(Array.isArray(a)?a:[]).slice(0,3).map(x=>`<li>${esc(String(x).slice(0,90))}</li>`).join('');
+  return`<div class="scout"><div class="schd"><b>Scout report</b><span class="screc ${rec.toLowerCase()}">${rec}</span></div>
+  <div class="scab"><div><small>Current ability</small>${scStars(r.cur)}</div><div><small>Potential</small>${scStars(r.pot)}</div></div>
+  ${L(r.str)?`<div class="scl good"><small>Strengths</small><ul>${L(r.str)}</ul></div>`:''}${L(r.weak)?`<div class="scl bad"><small>Weaknesses</small><ul>${L(r.weak)}</ul></div>`:''}
+  ${r.fit?`<p class="scp"><small>Fit for your team</small>${esc(String(r.fit).slice(0,200))}</p>`:''}${r.fee?`<p class="scp"><small>Expected cost</small>${esc(String(r.fee).slice(0,60))}</p>`:''}</div>`}
+async function scoutRun(k,btn){const f=findKey(k);if(!f)return;const[c,p]=f,out=$('scout_out');if(!out)return;
+  const cached=scoutCached(k);if(cached){out.innerHTML=scoutHTML(cached);return}
+  if(!SAMPLE){out.innerHTML='<p class="mute small">The scout only works when the app is open inside Claude.</p>';return}
+  btn.disabled=true;out.innerHTML='<div class="agent"><span class="spin"></span><div><b>Your scout is watching him…</b></div></div>';
+  const T=team(),same=T.players.filter(x=>x.pos===p.pos).length,club=c.free?'free agent (no club)':c.name+(isTopClub(c)?' (top Malaysian club)':c.intl?' (foreign club)':'');
+  const prompt=`Football Manager style scout report. Malaysia Super League 2026-27. Our team ${T.name} has ${same} ${POSN[p.pos]||p.pos}s.
+Player: ${p.name}, ${p.detail||POSN[p.pos]||p.pos}, age ${p.age??'?'}, ${NATN[p.nat]||p.nat||'?'}, ${club}${p.value?', value '+valTxt(p.value):''}.
+Use real knowledge only if sure; otherwise judge from the data. No made-up stats. Ratings are for this league level.
+JSON only, each text under 12 words: {"cur":0-5 (halves ok),"pot":0-5,"str":[2-3 strengths],"weak":[1-3 weaknesses],"fit":"fit for our squad","rec":"Sign"|"Consider"|"Avoid","fee":"cost range in RM"}`;
+  try{const r=await SAMPLE.json(prompt,{modelTier:'quick'});if(!r||typeof r!=='object')throw 0;scoutSave(k,r);const o=$('scout_out');if(o)o.innerHTML=scoutHTML(r)}
+  catch(e){const o=$('scout_out');if(o)o.innerHTML=`<p class="err">${e&&e.code==='not_granted'?'Allow this app to use Claude to get scout reports.':'The scout could not report right now. Try again.'}</p>`}
+  finally{btn.disabled=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scout]');if(!b)return;e.stopPropagation();if(fanMode()&&!isTop()){payModal();return}scoutRun(b.dataset.scout,b)},true);
 /* ---------- boot: shared online data when available ---------- */
 function goLocal(why){mode='local';note=why||'';canAdmin=true;try{const j=localStorage.getItem(KEY);D=j?JSON.parse(j):null}catch(e){D=null}render()}
 render();
