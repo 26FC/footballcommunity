@@ -709,21 +709,20 @@ function offerForm(key,slot,pre){if(!canOffer()){if(fanMode())payModal();else to
   <div id="o_out"></div>${offerHistory(key)}`,'Transfer',c.c1);
   const fm=$('of');let type=t.type==='loan'?'loan':'perm';
   fm.onclick=e=>{const b=e.target.closest('[data-otype]');if(!b)return;type=b.dataset.otype;fm.querySelectorAll('[data-otype]').forEach(x=>x.classList.toggle('on',x===b));$('o_feel').textContent=(type==='loan'?'Loan fee':'Transfer fee')+' (RM)'};
-  $('o_rec').onclick=async()=>{if(!SAMPLE){$('o_recout').textContent='The transfer agent is not available here. Open the app inside Claude.';return}const bt=$('o_rec');bt.disabled=true;$('o_recout').innerHTML='<span class="spin sm"></span> The agent is working out a realistic offer…';
-    try{const r=await SAMPLE.json(recPrompt(c,p,type),{modelTier:'complex',cache:false});
+  $('o_rec').onclick=async()=>{const bt=$('o_rec');bt.disabled=true;$('o_recout').innerHTML='<span class="spin sm"></span> The agent is working out a realistic offer…';
+    try{const r=SAMPLE?await SAMPLE.json(recPrompt(c,p,type),{modelTier:'complex',cache:false}):(await new Promise(z=>setTimeout(z,700)),rbSuggest(c,p,type));
       const tp=type;fm.querySelectorAll('[data-otype]').forEach(x=>x.classList.toggle('on',x.dataset.otype===tp));$('o_feel').textContent=(tp==='loan'?'Loan fee':'Transfer fee')+' (RM)';
       const fee=Math.max(0,Math.round(+r.fee||0));$('o_fee').value=fee||'';$('o_wage').value=Math.max(0,Math.round(+r.wage||0));const y=Math.min(5,Math.max(1,Math.round(+r.years||2)));$('o_years').value=String(y);
       const roles=[...$('o_role').options].map(o=>o.value);if(roles.includes(r.role))$('o_role').value=r.role;if(r.message&&!$('o_msg').value)$('o_msg').value=String(r.message).slice(0,500);
-      $('o_recout').innerHTML=`<div class="sugg"><div><small>${tp==='loan'?'Loan fee':'Transfer fee'}</small><b>${fee?rm(fee):'Not given'}</b></div><div><small>Wage per month</small><b>${rm(Math.round(+r.wage||0))}</b></div><div><small>Contract</small><b>${y} year${y>1?'s':''}</b></div></div>${fee?'':'<span class="err">The agent gave no fee. Tap Suggest again or enter one yourself.</span><br>'}${esc(String(r.reasoning||'').slice(0,400))}${r.chance?` <span class="vd ${r.chance==='high'?'ok':r.chance==='low'?'bad':'warn'}">Chance: ${esc(String(r.chance))}</span>`:''}<br>Check the terms below, change anything you like, then send.`}
+      $('o_recout').innerHTML=`<div class="sugg"><div><small>${c.free?'Signing-on bonus':tp==='loan'?'Loan fee':'Transfer fee'}</small><b>${fee?rm(fee):c.free?'None needed':'Not given'}</b></div><div><small>Wage per month</small><b>${rm(Math.round(+r.wage||0))}</b></div><div><small>Contract</small><b>${y} year${y>1?'s':''}</b></div></div>${fee||c.free?'':'<span class="err">The agent gave no fee. Tap Suggest again or enter one yourself.</span><br>'}${esc(String(r.reasoning||'').slice(0,400))}${r.chance?` <span class="vd ${r.chance==='high'?'ok':r.chance==='low'?'bad':'warn'}">Chance: ${esc(String(r.chance))}</span>`:''}<br>Check the terms below, change anything you like, then send.`}
     catch(err){$('o_recout').textContent=err&&err.code==='not_granted'?'Allow this app to use Claude to get suggestions.':'Could not get a suggestion right now. Try again.'}
     finally{bt.disabled=false}};
   fm.onsubmit=async e=>{e.preventDefault();const terms={type,fee:Math.max(0,Math.round(+$('o_fee').value||0)),wage:Math.max(0,Math.round(+$('o_wage').value||0)),years:+$('o_years').value,role:$('o_role').value,msg:$('o_msg').value.trim()};
     if(!terms.wage){$('oerr').textContent='Enter the monthly wage you are offering.';return}
     if(!admin()&&terms.fee>budgetLeft()){$('oerr').textContent=`This fee is more than your budget left (${rm(Math.max(0,budgetLeft()))}). Lower the fee or release a player to free up budget.`;return}
-    if(!SAMPLE){$('oerr').textContent='The transfer agent is not available here. Open the app inside Claude to make offers.';return}
-    $('oerr').textContent='';const go=$('o_go');go.disabled=true;fm.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+        $('oerr').textContent='';const go=$('o_go');go.disabled=true;fm.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
     $('o_out').innerHTML='<div class="agent"><span class="spin"></span><div><b>Transfer agent is reviewing the offer…</b><small class="mute">Talking to the club and the player. This can take up to a minute.</small></div></div>';
-    let res;try{offerCtl=new AbortController();res=await SAMPLE.json(buildPrompt(c,p,terms),{modelTier:'complex',cache:false,signal:offerCtl.signal})}
+    let res;try{if(!SAMPLE){await new Promise(z=>setTimeout(z,1400));res=rbVerdict(c,p,terms)}else{offerCtl=new AbortController();res=await SAMPLE.json(buildPrompt(c,p,terms),{modelTier:'complex',cache:false,signal:offerCtl.signal})}}
     catch(err){const m={not_granted:'You need to allow this app to use Claude to run the transfer agent.',rate_limited:'Too many requests right now. Try again in a little while.',refused:'The agent could not review this offer. Try changing the message.',invalid_json:'The agent gave an unclear answer. Try sending the offer again.',cancelled:'Offer cancelled.'}[err&&err.code]||'The transfer agent could not be reached. Try again.';
       $('o_out').innerHTML=`<p class="err">${esc(m)}</p>`;fm.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=false);return}
     const v=['accepted','counter','rejected'].includes(res&&res.verdict)?res.verdict:'rejected';
@@ -801,7 +800,7 @@ function scoutHTML(r){const rec=['Sign','Consider','Avoid'].includes(r.rec)?r.re
   ${r.fit?`<p class="scp"><small>Fit for your team</small>${esc(String(r.fit).slice(0,200))}</p>`:''}${r.fee?`<p class="scp"><small>Expected cost</small>${esc(String(r.fee).slice(0,60))}</p>`:''}</div>`}
 async function scoutRun(k,btn){const f=findKey(k);if(!f)return;const[c,p]=f,out=$('scout_out');if(!out)return;
   const cached=scoutCached(k);if(cached){out.innerHTML=scoutHTML(cached);return}
-  if(!SAMPLE){out.innerHTML='<p class="mute small">The scout only works when the app is open inside Claude.</p>';return}
+  if(!SAMPLE){btn.disabled=true;out.innerHTML='<div class="agent"><span class="spin"></span><div><b>Your scout is watching him…</b></div></div>';setTimeout(()=>{const r=rbScout(c,p);scoutSave(k,r);const o=$('scout_out');if(o)o.innerHTML=scoutHTML(r);btn.disabled=false},900);return}
   btn.disabled=true;out.innerHTML='<div class="agent"><span class="spin"></span><div><b>Your scout is watching him…</b></div></div>';
   const T=team(),same=T.players.filter(x=>x.pos===p.pos).length,club=c.free?'free agent (no club)':c.name+(isTopClub(c)?' (top Malaysian club)':c.intl?' (foreign club)':'');
   const prompt=`Football Manager style scout report. Malaysia Super League 2026-27. Our team ${T.name} has ${same} ${POSN[p.pos]||p.pos}s.
