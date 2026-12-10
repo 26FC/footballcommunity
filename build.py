@@ -3,7 +3,7 @@ import os
 D = os.path.dirname(os.path.abspath(__file__))
 S = lambda f: open(os.path.join(D, 'src', f), encoding='utf8').read()
 app = S('app.js')
-extra = S('cm.js') + '\n' + S('hm.js') + '\n' + S('lg.js')
+extra = S('cm.js') + '\n' + S('hm.js') + '\n' + S('lg.js') + '\n' + S('nv.js')
 marker = '/* ---------- boot'
 assert marker in app, 'boot marker missing in app.js'
 app = app.replace(marker, extra + '\n' + marker, 1)
