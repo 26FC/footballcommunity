@@ -39,7 +39,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')nvClose()});
  header.top{position:relative;justify-content:flex-end;height:62px;background:var(--c1)!important;border-bottom:0!important;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0 10px!important}
  .nvburger{display:flex;align-items:center;justify-content:center;position:absolute;left:6px;top:50%;transform:translateY(-50%);width:48px;height:48px;background:none;border:0;color:#fff;padding:0;min-height:0;z-index:2}
  header.top{overflow:visible!important;z-index:20}
- header.top .tclub{position:absolute;left:50%;top:10px;transform:translateX(-50%);overflow:visible;z-index:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+ header.top .tclub{position:absolute;left:50%;top:10px;transform:translateX(-50%);overflow:visible;z-index:3}
  header.top .tclub>div{display:none}
  header.top .tclub svg,header.top .tclub img{width:86px!important;height:86px!important;max-width:none}
  header.top .row{position:relative;z-index:2}
