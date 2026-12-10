@@ -24,14 +24,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')nvClose()});
 #nvdrawer.open .nvpanel{transform:none}#nvdrawer.open .nvshade{opacity:1}
 .nvtop{display:flex;align-items:center;gap:14px;padding:22px 16px;min-height:104px}
 .nvav{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid currentColor;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.nvtop b{flex:1;min-width:0;font:500 22px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nvtop b{flex:1;min-width:0;font:500 19px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .nvx{flex:none;background:none;border:0;color:inherit;padding:6px;min-height:0}
 .nvlist{display:flex;flex-direction:column;padding:12px 0 24px}
-.nvlist button{display:flex;align-items:center;gap:18px;width:100%;min-height:56px;padding:0 18px;background:none;border:0;border-radius:0;color:#2b2b2b;font:500 21px 'Barlow Semi Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:left;position:relative}
+.nvlist button{display:flex;align-items:center;gap:18px;width:100%;min-height:48px;padding:0 18px;background:none;border:0;border-radius:0;color:#2b2b2b;font:500 17px 'Barlow Semi Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:left;position:relative}
 .nvlist button.on{background:var(--nvon);color:var(--nvont);margin-left:12px;width:calc(100% - 12px)}
 .nvlist button.on::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:7px;background:var(--nvon)}
 .nvi{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
-.nvi svg{width:28px;height:28px}
+.nvi svg{width:24px;height:24px}
 @media(prefers-reduced-motion:reduce){.nvpanel,.nvshade{transition:none}}
 @media(max-width:760px){
  #app{grid-template-rows:62px minmax(0,1fr)!important}
