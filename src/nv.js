@@ -10,12 +10,14 @@ function nvOpen(){let d=document.getElementById('nvdrawer');if(!d){d=document.cr
 function nvHead(){const h=document.querySelector('header.top');if(!h||h.querySelector('[data-nvopen]'))return;
   h.insertAdjacentHTML('afterbegin','<button class="nvburger" data-nvopen aria-label="Open menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>');
   const c1=getComputedStyle(document.documentElement).getPropertyValue('--c1').trim();h.querySelector('.nvburger').style.color=nvLum(c1)>.6?'#111':'#fff'}
-const _nvRender=render;render=function(){_nvRender.apply(this,arguments);nvHead()};
+const _nvRender=render;render=function(){_nvRender.apply(this,arguments);nvHead();nvMini()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nvopen],[data-nvclose],[data-nvgo]');if(!b)return;e.stopPropagation();
   if(b.dataset.nvopen!==undefined){nvOpen();return}
   if(b.dataset.nvgo){closeModal();page=b.dataset.nvgo;nvClose();render();const m=$('main');if(m)m.scrollTop=0;window.scrollTo&&window.scrollTo(0,0);return}
   nvClose()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')nvClose()});
+function nvMini(){const h=document.querySelector('header.top');if(!h)return;const m=document.getElementById('main');const y=Math.max(m?m.scrollTop:0,window.scrollY||0);h.classList.toggle('nvmini',y>8)}
+document.addEventListener('scroll',nvMini,{capture:true,passive:true});
 (()=>{const st=document.createElement('style');st.textContent=`.nvburger{display:none}
 #nvdrawer{position:fixed;inset:0;z-index:90;display:flex}
 #nvdrawer[hidden]{display:none}
@@ -32,7 +34,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')nvClose()});
 .nvlist button.on::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:7px;background:var(--nvon)}
 .nvi{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
 .nvi svg{width:24px;height:24px}
-@media(prefers-reduced-motion:reduce){.nvpanel,.nvshade{transition:none}}
+@media(prefers-reduced-motion:reduce){.nvpanel,.nvshade,header.top .tclub,header.top .tclub svg,header.top .tclub img{transition:none!important}}
 @media(max-width:760px){
  #app{grid-template-rows:62px minmax(0,1fr)!important}
  .side{display:none!important}
@@ -41,7 +43,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')nvClose()});
  header.top{overflow:visible!important;z-index:20}
  header.top .tclub{position:absolute;left:50%;top:10px;transform:translateX(-50%);overflow:visible;z-index:3}
  header.top .tclub>div{display:none}
- header.top .tclub svg,header.top .tclub img{width:86px!important;height:86px!important;max-width:none}
+ header.top .tclub svg,header.top .tclub img{width:86px!important;height:86px!important;max-width:none;transition:width .2s ease,height .2s ease}
+ header.top .tclub{transition:top .2s ease}
+ header.top.nvmini .tclub{top:9px}
+ header.top.nvmini .tclub svg,header.top.nvmini .tclub img{width:44px!important;height:44px!important}
  header.top .row{position:relative;z-index:2}
  main .ph{padding-top:50px!important}
  main>.banner{padding-top:42px!important}
