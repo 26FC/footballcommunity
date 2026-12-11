@@ -5,7 +5,7 @@ function nvOpen(){let d=document.getElementById('nvdrawer');if(!d){d=document.cr
   const hd=admin()||!isTop()?us():fanTeam(),c1=getComputedStyle(document.documentElement).getPropertyValue('--c1').trim()||'#0b7a3b',c2=getComputedStyle(document.documentElement).getPropertyValue('--c2').trim()||'#f2d31b';
   const L=pagesNow();
   d.innerHTML=`<div class="nvpanel" role="dialog" aria-label="Menu"><div class="nvtop" style="background:${esc(c1)};color:${nvLum(c1)>.6?'#111':'#fff'}"><span class="nvav">${badge(hd,44)}</span><b>${esc(hd.name)}</b><button class="nvx" data-nvclose aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav class="nvlist">${L.map(([k,l])=>`<button data-nvgo="${k}" class="${page===k?'on':''}" ${page===k?`style="--nvon:${esc(c2)};--nvont:${nvLum(c2)>.55?'#1a1a1a':'#fff'}"`:''}><span class="nvi" style="color:${esc(page===k?(nvLum(c2)>.55?'#1a1a1a':'#fff'):(nvLum(c1)>.7?'#333':c1))}">${ico(k)}</span><span>${esc(l)}</span></button>`).join('')}</nav></div><div class="nvshade" data-nvclose></div>`;
+  <nav class="nvlist">${L.map(([k,l])=>`<button data-nvgo="${k}" class="${page===k?'on':''}" ${page===k?`style="--nvon:${esc(c2)};--nvont:${nvLum(c2)>.55?'#1a1a1a':'#fff'}"`:''}><span class="nvi" style="color:${esc(page===k?(nvLum(c2)>.55?'#1a1a1a':'#fff'):(nvLum(c1)>.7?'#333':c1))}">${ico(k)}</span><span>${esc(l)}</span></button>`).join('')}${canAdmin?`<button class="nvrole" data-nvrole>${asFan?'Switch to admin view':'View as fan'}</button>`:''}</nav></div><div class="nvshade" data-nvclose></div>`;
   d.hidden=false;requestAnimationFrame(()=>d.classList.add('open'))}
 function nvSheen(h){const lg=h.querySelector('.tclub>img,.tclub>svg');if(!lg||lg.parentNode.classList.contains('nvlg'))return;
   let src;try{src=lg.tagName==='IMG'?lg.src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(lg))}catch(e){return}
@@ -14,7 +14,8 @@ function nvHead(){const h=document.querySelector('header.top');if(h)nvSheen(h);i
   h.insertAdjacentHTML('afterbegin','<button class="nvburger" data-nvopen aria-label="Open menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>');
   const c1=getComputedStyle(document.documentElement).getPropertyValue('--c1').trim();h.querySelector('.nvburger').style.color=nvLum(c1)>.6?'#111':'#fff'}
 const _nvRender=render;render=function(){_nvRender.apply(this,arguments);nvHead();nvMini()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-nvopen],[data-nvclose],[data-nvgo]');if(!b)return;e.stopPropagation();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nvopen],[data-nvclose],[data-nvgo],[data-nvrole]');if(!b)return;e.stopPropagation();
+  if(b.dataset.nvrole!==undefined){asFan=!asFan;selSlot=null;nvClose();render();toast(asFan?'Showing what fans see':'Admin controls on');return}
   if(b.dataset.nvopen!==undefined){nvOpen();return}
   if(b.dataset.nvgo){closeModal();page=b.dataset.nvgo;nvClose();render();const m=$('main');if(m)m.scrollTop=0;window.scrollTo&&window.scrollTo(0,0);return}
   nvClose()},true);
@@ -37,6 +38,8 @@ document.addEventListener('scroll',nvMini,{capture:true,passive:true});
 .nvlist button{display:flex;align-items:center;gap:18px;width:100%;min-height:48px;padding:0 18px;background:none;border:0;border-radius:0;color:#2b2b2b;font:500 17px 'Barlow Semi Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:left;position:relative}
 .nvlist button.on{background:var(--nvon);color:var(--nvont);margin-left:12px;width:calc(100% - 12px)}
 .nvlist button.on::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:7px;background:var(--nvon)}
+.nvlist button.nvrole{margin:14px 18px 0;width:calc(100% - 36px);min-height:44px;justify-content:center;border:1px solid #cfcfcf;border-radius:6px;font-size:15px;color:#444}
+.siderole{margin-top:auto!important;font-size:12px!important;opacity:.75}
 .nvi{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
 .nvi svg{width:24px;height:24px}
 @media(prefers-reduced-motion:reduce){.nvpanel,.nvshade,header.top .tclub,header.top .tclub svg,header.top .tclub img{transition:none!important}}
