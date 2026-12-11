@@ -31,5 +31,5 @@ Inside Claude, shared data and AI features come from Claude. On the website (Git
 
 ## Live site
 
-Published with GitHub Pages from the `main` branch: https://26fc.github.io/footballcommunity/
+Published with GitHub Pages from the `main` branch: https://kdhfc.my/
 Every change made to the app in Claude is pushed here too.
