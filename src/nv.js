@@ -61,3 +61,11 @@ document.addEventListener('scroll',nvMini,{capture:true,passive:true});
  main:has(>.banner) .ph{padding-top:14px!important}
  header.top .rolebtn{max-width:30vw;min-height:32px;padding:0 10px;font-size:12px}
 }`;document.head.appendChild(st)})();
+
+/* pull down to refresh (website only: the page scrolls inside the app, so the browser's own pull-to-refresh can't fire) */
+(()=>{if(typeof KC_WEB==='undefined'||!KC_WEB)return;let y0=null,dy=0,el=null;const TH=80;
+  const ind=()=>{if(!el){el=document.createElement('div');el.id='ptr';el.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>';document.body.appendChild(el)}return el};
+  document.addEventListener('touchstart',e=>{const m=e.target.closest&&e.target.closest('main');if(!m||m.scrollTop>0||document.getElementById('modal')?.classList.contains('open')||document.querySelector('#nvdrawer.open')){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(y0==null)return;const m=document.getElementById('main');if(m&&m.scrollTop>0){y0=null;return}dy=Math.max(0,e.touches[0].clientY-y0);if(dy<6)return;const i=ind(),p=Math.min(dy,TH*1.6);i.style.opacity=Math.min(1,dy/TH);i.style.transform=`translate(-50%,${p*.6}px) rotate(${p*3}deg)`;i.classList.toggle('go',dy>=TH)},{passive:true});
+  document.addEventListener('touchend',()=>{if(y0==null)return;y0=null;const i=el;if(!i)return;if(dy>=TH){i.classList.add('spin');i.style.transform='translate(-50%,50px)';setTimeout(()=>location.reload(),250)}else{i.style.opacity=0;i.style.transform='translate(-50%,0)'}dy=0},{passive:true});
+  const st=document.createElement('style');st.textContent=`#ptr{position:fixed;left:50%;top:70px;z-index:60;width:40px;height:40px;border-radius:50%;background:#fff;color:#0b7a3b;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,0);pointer-events:none;transition:opacity .15s}#ptr.go{color:var(--c1,#0b7a3b)}#ptr.spin svg{animation:ptrspin .7s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}`;document.head.appendChild(st)})();
