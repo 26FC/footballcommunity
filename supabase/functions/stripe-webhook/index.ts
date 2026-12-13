@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object as Stripe.Checkout.Session;
     if (s.payment_status === "paid" && s.client_reference_id) {
-      const { error } = await sb.rpc("kc_stripe_paid", { uid: s.client_reference_id, ref: s.id });
+      const { error } = await sb.rpc("kc_stripe_paid", { uid: s.client_reference_id, ref: s.id, amount: (s.amount_total ?? 0) / 100 });
       if (error) return new Response("Could not save: " + error.message, { status: 500 }); // Stripe will retry
     }
   }

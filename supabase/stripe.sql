@@ -8,7 +8,9 @@ create table if not exists public.kc_stripe_events (
 );
 alter table public.kc_stripe_events enable row level security; -- no policies: only the server can use it
 
-create or replace function public.kc_stripe_paid(uid text, ref text)
+drop function if exists public.kc_stripe_paid(text, text);
+
+create or replace function public.kc_stripe_paid(uid text, ref text, amount numeric default 0)
 returns void
 language plpgsql
 security definer
@@ -24,6 +26,10 @@ begin
   select data into d from kc_docs where path = 'tiers/main' for update;
   if d is null then d := '{}'::jsonb; end if;
   days := coalesce(nullif(d->'pay'->>'days','')::int, 30);
+  -- the 12-month plan: paid at least 90% of the 12-month price
+  if amount > 0 and amount >= 0.9 * coalesce(nullif(d->'pay'->>'priceY','')::numeric, 100) then
+    days := coalesce(nullif(d->'pay'->>'daysY','')::int, 365);
+  end if;
   lst  := coalesce(d->'list', '[]'::jsonb);
   select e into cur from jsonb_array_elements(lst) e where e->>'id' = uid limit 1;
 
@@ -45,4 +51,4 @@ begin
   on conflict (path) do update set data = excluded.data, updated_at = now();
 end $$;
 
-revoke all on function public.kc_stripe_paid(text, text) from public, anon, authenticated;
+revoke all on function public.kc_stripe_paid(text, text, numeric) from public, anon, authenticated;
