@@ -23,6 +23,13 @@ begin
   insert into kc_stripe_events(id, user_id) values (ref, uid) on conflict do nothing;
   if not found then return; end if;
 
+  -- a new member (not a renewal) takes one of the sample member spots, if sample members exist
+  if to_regprocedure('public.kc_take_sample_spot(text)') is not null and not exists (
+       select 1 from jsonb_array_elements(coalesce((select data->'list' from kc_docs where path = 'tiers/main'), '[]'::jsonb)) e
+       where e->>'id' = uid and e->>'tier' = 'top' and (e->>'until')::date >= current_date) then
+    perform public.kc_take_sample_spot(uid);
+  end if;
+
   select data into d from kc_docs where path = 'tiers/main' for update;
   if d is null then d := '{}'::jsonb; end if;
   days := coalesce(nullif(d->'pay'->>'days','')::int, 30);
