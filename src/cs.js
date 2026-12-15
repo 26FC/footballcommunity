@@ -1,0 +1,43 @@
+/* ---------- Club structure: org chart + licensing roles tracker ---------- */
+ICONS.struct='M10 3h4v4h-4z M4 17h4v4H4z M10 17h4v4h-4z M16 17h4v4h-4z M12 7v5 M6 17v-5h12v5 M12 12v5';
+// [key, title, dept, criterion, grade, must be full-time, required qualification]
+const CS_ROLES=[['board','Board of directors','top','L.02','A',0,'Company directors registered with SSM'],['ceo','Chief executive','top','P.01','A',1,'Management experience'],
+ ['td','Technical director','fb','P.15','B',0,"AFC 'A' licence"],['hc','Head coach','fb','P.03','A',0,'AFC Professional Coaching Diploma (Pro)'],['ac','Assistant coach','fb','P.13','A',0,'Valid AFC coaching licence'],['gk','Goalkeeper coach','fb','P.17','A',0,"AFC Goalkeeping 'A' or recognition"],['fit','Fitness coach','fb','P.18','A',0,'AFC Fitness Level 2 or recognition'],['an','Team analyst','fb','P.16','B',0,'Video and data analysis skills'],['doc','Team doctor','fb','P.07','A',0,'MMC registration and valid APC'],['physio','Physiotherapist','fb','P.08','A',0,'Recognised physiotherapy qualification'],['hyd','Head of youth development','fb','P.12','A',0,'Relevant AFC coaching licence'],['yc','Youth coaches','fb','P.09','A',0,'Certificate set for each age group'],
+ ['clo','Club licensing officer','ops','P.02','A',1,'Knows the MFL licensing rules'],['mo','Match organisation officer','ops','P.05','B',0,'Event or operations experience'],['sec','Safety and security officer','ops','P.10','A',0,'Security or safety qualification'],['stew','Stewards','ops','P.11','A',0,'Steward training'],['safe','Safeguarding officer','ops','D.05','C',0,'Child protection training'],
+ ['fin','Finance officer','fl','P.06','A',1,'Accounting or finance qualification'],['legal','Legal adviser','fl','P.14','B',0,'Practising lawyer'],['eq','Equality officer','fl','D.03','B',0,'Briefed on the anti-racism policy'],
+ ['mkt','Marketing officer','com','M.01','A',0,'Marketing experience'],['media','Media officer','com','P.04','A',0,'Media or communications experience']];
+const CS_DEPT=[['fb','Football','#1e8449'],['ops','Operations','#7d3c98'],['fl','Finance and legal','#7d3c98'],['com','Commercial','#7d3c98']];
+const csR=k=>((D&&D.roles)||{})[k]||{};
+const csState=k=>{const r=csR(k);return !r.name?'vac':r.q==='yes'?'ok':'part'};
+const CS_ST={vac:['Vacant','#c0392b'],part:['Filled, not yet qualified','#d68910'],ok:['Filled and qualified','#1e8449']};
+const csDot=k=>{const s=csState(k);return`<i class="csdot" style="background:${CS_ST[s][1]}" title="${CS_ST[s][0]}"></i>`};
+const csWho=k=>{const r=csR(k);return r.name?esc(r.name):'<span class="mute">Vacant</span>'};
+function csChart(){const role=k=>CS_ROLES.find(r=>r[0]===k);
+  const box=(k,cls='')=>{const r=role(k);return`<div class="csbox ${cls}">${csDot(k)}<div><b>${r[1]}</b><small>${csWho(k)}${r[5]?' · full-time':''}</small></div></div>`};
+  return`<div class="cschart">${box('board','cstop')}<div class="csline"></div>${box('ceo','cstop')}<div class="csline"></div>
+  <div class="csdepts">${CS_DEPT.map(([d,n,c])=>`<div class="csdept" style="border-top-color:${c}"><h4>${n}</h4>${CS_ROLES.filter(r=>r[2]===d).map(r=>`<div class="csrole">${csDot(r[0])}<div><b>${r[1]}</b><small>${csWho(r[0])}</small></div></div>`).join('')}</div>`).join('')}</div></div>`}
+function csSum(){const n=CS_ROLES.length,f=CS_ROLES.filter(r=>csState(r[0])!=='vac').length,q=CS_ROLES.filter(r=>csState(r[0])==='ok').length,ft=CS_ROLES.filter(r=>r[5]&&csR(r[0]).ft!=='yes').length;
+  return`<div class="cssum"><div><b>${f}/${n}</b><span>roles filled</span></div><div><b>${q}/${n}</b><span>filled and qualified</span></div><div><b>${3-ft}/3</b><span>required full-time roles</span></div></div>`}
+function csTable(){const ed=admin();
+  return`<div class="cstbl">${CS_ROLES.map(([k,t,d,c,g,ft,q])=>{const r=csR(k);return`<div class="csrow"><div class="csrh">${csDot(k)}<b>${t}</b><span class="plg g${g}">${g}</span><small class="mute">${c}${ft?' · must be full-time':''}</small></div><p class="mute">Needs: ${q}</p>
+  ${ed?`<div class="csf"><input data-csk="${k}" data-csf="name" placeholder="Name (empty = vacant)" value="${esc(r.name||'')}"><select data-csk="${k}" data-csf="q"><option value="">Qualification?</option><option value="yes"${r.q==='yes'?' selected':''}>Qualified</option><option value="prog"${r.q==='prog'?' selected':''}>Working on it</option><option value="no"${r.q==='no'?' selected':''}>Not qualified</option></select><select data-csk="${k}" data-csf="ft"><option value="">Hours?</option><option value="yes"${r.ft==='yes'?' selected':''}>Full-time</option><option value="no"${r.ft==='no'?' selected':''}>Part-time</option><option value="contract"${r.ft==='contract'?' selected':''}>Contract</option></select></div>`
+  :`<p>${r.name?`<b>${esc(r.name)}</b> · ${r.q==='yes'?'Qualified':r.q==='prog'?'Getting qualified':'Qualification pending'}${r.ft?` · ${r.ft==='yes'?'Full-time':r.ft==='no'?'Part-time':'Contract'}`:''}`:'<span class="mute">Vacant</span>'}</p>`}</div>`}).join('')}</div>`}
+VIEWS.struct=function(){return head('Club structure','Who runs KDH FC')+`<div class="grid">
+  ${card('At a glance',`<div class="pad">${csSum()}<div class="csleg">${Object.values(CS_ST).map(([n,c])=>`<span><i class="csdot" style="background:${c}"></i>${n}</span>`).join('')}</div></div>`,'wide')}
+  ${card('Organisation chart',`<div class="pad" id="cschartw">${csChart()}</div>`,'wide')}
+  ${card('Roles tracker',`<div class="pad legal" style="padding-bottom:0"><p>Every role below is required by the MFL Club Licensing Regulations 2026–27. The chief executive, club licensing officer and finance officer must be full-time. Others can be part-time or on contract while the club grows, and one person may cover several non-coaching roles.</p>${admin()?'<p class="mute">Admin: type a name to fill a role. Changes save automatically; fans see this read-only.</p>':''}</div>${csTable()}`,'wide')}
+  ${card('Ownership chart (L.03)',`<div class="pad legal"><p>Separate from this staff chart, the MFL also needs a chart of the company that owns KDH FC and who ultimately controls it. This can be drawn once the company is registered with SSM.</p></div>`,'wide')}
+  </div>`};
+let csT;document.addEventListener('input',e=>{const el=e.target.closest('[data-csk]');if(!el||!admin())return;clearTimeout(csT);csT=setTimeout(()=>csSave(el),500)});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-csk]');if(!el||!admin())return;clearTimeout(csT);csSave(el)});
+function csSave(el){const k=el.dataset.csk,f=el.dataset.csf,R={...(D.roles||{})};R[k]={...(R[k]||{}),[f]:el.value.trim().slice(0,60)};D.roles=R;persist();
+  const w=document.getElementById('cschartw');if(w)w.innerHTML=csChart();const s=document.querySelector('.cssum');if(s)s.outerHTML=csSum();
+  const h=el.closest('.csrow')?.querySelector('.csdot');if(h)h.outerHTML=csDot(k);toast('Saved')}
+(()=>{const st=document.createElement('style');st.textContent=`.csdot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.cschart{display:flex;flex-direction:column;align-items:center}.csbox{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:220px;background:var(--p2)}.csbox b{display:block;font-size:15px}.csbox small,.csrole small{display:block;font-size:13px;color:var(--mute)}
+.csline{width:2px;height:18px;background:var(--line)}.csdepts{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--line);padding-top:14px}
+.csdept{border:1px solid var(--line);border-top:4px solid;border-radius:6px;padding:10px 12px}.csdept h4{margin:0 0 8px;font-size:15px}.csrole{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}.csrole b{font-size:14px;font-weight:600}
+.cssum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cssum div{border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}.cssum b{display:block;font-size:22px}.cssum span{font-size:12px;color:var(--mute)}
+.csleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;color:var(--mute)}.csleg span{display:flex;gap:6px;align-items:center}.csleg .csdot{margin:0}
+.cstbl{display:flex;flex-direction:column}.csrow{padding:12px 14px;border-top:1px solid var(--line)}.csrh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.csrh .csdot{margin:0}.csrow p{margin:4px 0 0;font-size:14px}
+.csf{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}.csf input,.csf select{font-size:15px;min-height:40px}@media(min-width:600px){.csf{grid-template-columns:2fr 1fr 1fr}}`;document.head.appendChild(st)})();
