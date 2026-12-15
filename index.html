@@ -337,7 +337,7 @@ const KC_WEB=(()=>{
     if(b.dataset.kcout!==undefined){await load();await sb.auth.signOut();return}
     if(!user){form('in');return}
     openModal('Your account',`<div class="kv pad"><span>Name</span><b>${E((user.user_metadata&&user.user_metadata.name)||'–')}</b><span>Email</span><b>${E(user.email||'')}</b><span>Role</span><b>${admin?'Club admin':'Fan'}</b></div><div class="pad row"><button class="btn" data-kcout>Log out</button></div>`,'Account')},true);
-  api.acctBtn=acctBtn;return api})();
+  api.acctBtn=acctBtn;api.userName=()=>user?String((user.user_metadata&&user.user_metadata.name)||(user.email||'').split('@')[0]||''):'';return api})();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pweye]');if(!b)return;e.preventDefault();e.stopPropagation();const i=b.parentNode.querySelector('input');if(!i)return;const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Hide password':'Show password');b.classList.toggle('on',show);i.focus()},true);
 (()=>{const st=document.createElement('style');st.textContent='.pwwrap{position:relative;display:block}.pwwrap input{width:100%;padding-right:46px!important}.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:0;display:flex;align-items:center;justify-content:center;background:none!important;border:0!important;color:var(--mute);padding:0}.pweye.on{color:var(--ink)}.pweye.on svg path{stroke-dasharray:none}.pweye.on::after{content:"";position:absolute;width:24px;height:2px;background:currentColor;transform:rotate(-45deg)}';document.head.appendChild(st)})();
 
@@ -2792,6 +2792,9 @@ function cmPclUI(){const A=cmAll(),q=nrm(($('cmpcq')||{}).value||''),ch=$('cmpcc
   const full=cmPcl.length>=CMMAX;$('cmpcq').hidden=full;$('cmpcn').textContent=cmPcl.length+'/'+CMMAX;
   const left=A.clubs.filter(c=>!cmPcl.includes(c.id)&&(!q||nrm(c.name).includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
   sg.innerHTML=!full&&q?(left.length?left.slice(0,8).map(c=>`<button type="button" data-cmpcadd="${c.id}">${cmBadge(c,18)} ${esc(c.name)}</button>`).join(''):'<p class="mute" style="margin:6px 0">No registered club matches.</p>'):''}
+async function cmMyName(){let n='';try{if(typeof KC_WEB!=='undefined'&&KC_WEB&&KC_WEB.userName)n=KC_WEB.userName()}catch(e){}if(!n&&myId&&NAMES[myId])n=NAMES[myId];if(!n&&usr&&myId&&usr.profiles){try{const ps=await usr.profiles([myId]);n=(ps&&ps[myId]&&ps[myId].name)||''}catch(e){}}return String(n||'').trim().slice(0,50)||'Player'}
+async function cmAutoJoin(){if(!cmPaid()){toast('Only paid members can become a community player.');page='membership';render();return}const d=cmMine();if(d.player&&d.player.name){cmProfileForm();return}
+  closeModal();const name=await cmMyName();d.player={name,pos:'MF',clubs:[],cat:{}};cmSave(d,`You're now a community player as ${name}. Tap My player profile to change your name or position.`)}
 function cmProfileForm(){cmModal=null;if(!cmPaid()){toast('Only paid members can become a community player.');page='membership';render();return}
   const p=(CM[cmMe()]||{}).player||{name:'',pos:'MF'};const has=!!p.name;cmPcl=(p.clubs||[]).filter(id=>cmClub(id)).slice(0,CMMAX);
   openModal(has?'My player profile':'Become a community player',`<form id="cmf_me" class="frm pad">
@@ -2919,7 +2922,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cmtab],[da
   if(d.cmtab){cmTab=d.cmtab;render();return}
   if(d.cmpg){cmPg+=+d.cmpg;const el=$('cmpl');if(el)el.innerHTML=cmPlayersHTML();return}
   if(d.cmall!==undefined){const bx=[...document.querySelectorAll('#cmf_comp input[name=t]')];const on=bx.some(x=>!x.checked);bx.forEach(x=>x.checked=on);return}
-  if(d.cmnew){if(!cmMe()){toast('Sign in to Claude to add to Community.');return}({club:()=>cmClubForm(),me:()=>cmProfileForm(),result:()=>cmResultForm(d.cmfor),comp:()=>cmCompForm()})[d.cmnew]();return}
+  if(d.cmnew){if(!cmMe()){toast('Sign in to Claude to add to Community.');return}({club:()=>cmClubForm(),me:()=>cmAutoJoin(),result:()=>cmResultForm(d.cmfor),comp:()=>cmCompForm()})[d.cmnew]();return}
   if(d.cmclub){cmClubModal(d.cmclub);return}
   if(d.cmcomp){cmCompModal(d.cmcomp);return}
   if(d.cmeditc){cmClubForm(d.cmeditc);return}

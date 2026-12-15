@@ -212,6 +212,9 @@ function cmPclUI(){const A=cmAll(),q=nrm(($('cmpcq')||{}).value||''),ch=$('cmpcc
   const full=cmPcl.length>=CMMAX;$('cmpcq').hidden=full;$('cmpcn').textContent=cmPcl.length+'/'+CMMAX;
   const left=A.clubs.filter(c=>!cmPcl.includes(c.id)&&(!q||nrm(c.name).includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
   sg.innerHTML=!full&&q?(left.length?left.slice(0,8).map(c=>`<button type="button" data-cmpcadd="${c.id}">${cmBadge(c,18)} ${esc(c.name)}</button>`).join(''):'<p class="mute" style="margin:6px 0">No registered club matches.</p>'):''}
+async function cmMyName(){let n='';try{if(typeof KC_WEB!=='undefined'&&KC_WEB&&KC_WEB.userName)n=KC_WEB.userName()}catch(e){}if(!n&&myId&&NAMES[myId])n=NAMES[myId];if(!n&&usr&&myId&&usr.profiles){try{const ps=await usr.profiles([myId]);n=(ps&&ps[myId]&&ps[myId].name)||''}catch(e){}}return String(n||'').trim().slice(0,50)||'Player'}
+async function cmAutoJoin(){if(!cmPaid()){toast('Only paid members can become a community player.');page='membership';render();return}const d=cmMine();if(d.player&&d.player.name){cmProfileForm();return}
+  closeModal();const name=await cmMyName();d.player={name,pos:'MF',clubs:[],cat:{}};cmSave(d,`You're now a community player as ${name}. Tap My player profile to change your name or position.`)}
 function cmProfileForm(){cmModal=null;if(!cmPaid()){toast('Only paid members can become a community player.');page='membership';render();return}
   const p=(CM[cmMe()]||{}).player||{name:'',pos:'MF'};const has=!!p.name;cmPcl=(p.clubs||[]).filter(id=>cmClub(id)).slice(0,CMMAX);
   openModal(has?'My player profile':'Become a community player',`<form id="cmf_me" class="frm pad">
@@ -339,7 +342,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cmtab],[da
   if(d.cmtab){cmTab=d.cmtab;render();return}
   if(d.cmpg){cmPg+=+d.cmpg;const el=$('cmpl');if(el)el.innerHTML=cmPlayersHTML();return}
   if(d.cmall!==undefined){const bx=[...document.querySelectorAll('#cmf_comp input[name=t]')];const on=bx.some(x=>!x.checked);bx.forEach(x=>x.checked=on);return}
-  if(d.cmnew){if(!cmMe()){toast('Sign in to Claude to add to Community.');return}({club:()=>cmClubForm(),me:()=>cmProfileForm(),result:()=>cmResultForm(d.cmfor),comp:()=>cmCompForm()})[d.cmnew]();return}
+  if(d.cmnew){if(!cmMe()){toast('Sign in to Claude to add to Community.');return}({club:()=>cmClubForm(),me:()=>cmAutoJoin(),result:()=>cmResultForm(d.cmfor),comp:()=>cmCompForm()})[d.cmnew]();return}
   if(d.cmclub){cmClubModal(d.cmclub);return}
   if(d.cmcomp){cmCompModal(d.cmcomp);return}
   if(d.cmeditc){cmClubForm(d.cmeditc);return}
