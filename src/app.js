@@ -886,7 +886,7 @@ VIEWS.legal=function(){const T=[['about','Disclaimer'],['remove','Removal reques
 <li><b>Sharing:</b> we do not sell your data. Other fans can see your team name, logo and picks.</li>
 <li><b>Your rights:</b> you can ask to see, correct or delete your data at any time.</li></ul>${mailLink('KDH FC privacy request','Email a privacy request')}`));
   return head('About & legal','Disclaimer, terms and privacy',tabs)+`<div class="grid">${body}</div>`};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-legal]');if(!b)return;e.stopPropagation();legalTab=b.dataset.legal;if(page!=='legal'){page='legal';try{nvClose()}catch(x){}}render();window.scrollTo&&window.scrollTo(0,0)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-legal]');if(!b)return;e.stopPropagation();e.preventDefault();try{if($('modal').classList.contains('open'))closeModal()}catch(x){}legalTab=b.dataset.legal;if(page!=='legal'){page='legal';try{nvClose()}catch(x){}}render();window.scrollTo&&window.scrollTo(0,0)},true);
 const legalFoot=()=>`<footer class="lgft"><p>${DISC}</p><p><button data-legal="about">Disclaimer</button> · <button data-legal="remove">Removal request</button> · <button data-legal="terms">Terms</button> · <button data-legal="privacy">Privacy</button></p></footer>`;
 /* ---------- boot: shared online data when available ---------- */
 function goLocal(why){mode='local';note=why||'';canAdmin=true;try{const j=localStorage.getItem(KEY);D=j?JSON.parse(j):null}catch(e){D=null}render()}
