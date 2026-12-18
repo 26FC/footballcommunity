@@ -1,13 +1,14 @@
 /* ---------- Ad spaces: labelled "Ad space for sale" slots ---------- */
 // [id, name, size, where]
 const AD_SLOTS={top:['Top banner','320×100 (phone) · 728×90 (desktop)','Under the page title, on every page'],mid:['In-page banner','300×250','Between sections on longer pages'],bottom:['Bottom banner','300×250','Above the footer, on every page'],menu:['Menu sponsor','300×100','Bottom of the menu'],page:['Page sponsor','Logo + name','"Presented by" line under a page title']};
-const AD_TITLE=['home','news','fixtures','myteam','lineup','msl','board','comm','prolic','struct','join'];
+const AD_TITLE=['home','news','fixtures','myteam','lineup','msl','board','comm','prolic','struct','join','vote','fclub','membership'];
+const AD_SKIP=['squad','club','members'];
 const adMail=()=>{try{return contactMail()}catch(e){return''}};
 function adSlot(id,ctx){const [n,sz]=AD_SLOTS[id],m=adMail(),subj=encodeURIComponent(`Advertising enquiry: ${n}${ctx?' ('+ctx+')':''}`);
   const cta=m?`<a class="adcta" href="mailto:${esc(m)}?subject=${subj}">Advertise here</a>`:`<button type="button" class="adcta" data-adinfo="${id}">Advertise here</button>`;
   return`<aside class="adslot ad-${id}" aria-label="Ad space for sale"><span class="adtag">Ad space for sale</span><b>${n}${ctx?` · ${esc(ctx)}`:''}</b><small>${sz}</small>${cta}</aside>`}
 function adPage(){try{const L=pagesNow();const f=L.find(x=>x[0]===page);return f?f[1]:''}catch(e){return''}}
-function adInject(){const main=document.getElementById('main');if(!main||main.querySelector('.adslot'))return;const ph=main.querySelector('.ph'),pn=adPage();
+function adInject(){const main=document.getElementById('main');if(!main||main.querySelector('.adslot')||AD_SKIP.includes(page))return;const ph=main.querySelector('.ph'),pn=adPage();
   if(ph){if(AD_TITLE.includes(page)){const h=ph.querySelector('h1');if(h)h.insertAdjacentHTML('afterend',`<p class="adby">${esc(pn||'This page')} presented by <span>· Ad space for sale</span> <button type="button" class="adlnk" data-adinfo="page">Advertise here</button></p>`)}
     ph.insertAdjacentHTML('afterend',`<div class="adwrap">${adSlot('top',pn)}</div>`)}
   else{const hd=main.querySelector(':scope>.cmh,:scope>.jn-hero,:scope>.hm>:first-child');if(hd){hd.insertAdjacentHTML('afterend',`<div class="adwrap">${adSlot('top',pn)}</div>`);if(AD_TITLE.includes(page))hd.insertAdjacentHTML('beforeend',`<p class="adby" style="padding:0 4px">${esc(pn||'This page')} presented by <span>· Ad space for sale</span> <button type="button" class="adlnk" data-adinfo="page">Advertise here</button></p>`)}}
