@@ -38,6 +38,11 @@ const I18N_RX=[
  [/^The notice of intent \(11 Sep\), the application \(17 Sep\) and the fee \(24 Sep\) were not submitted(.*)$/,(m,a)=>`Notis hasrat (11 Sep), permohonan (17 Sep) dan yuran (24 Sep) tidak dihantar${a.replace(/, and (\d+) document deadlines? (?:have|has) also passed/,', dan $1 tarikh akhir dokumen juga telah berlalu')}`],
  [/^for 12 months · save (RM [\d.,]+)$/,(m,a)=>`untuk 12 bulan · jimat ${a}`],
  [/^(.+) · saved on this device$/,(m,a)=>`${lt(a)} · disimpan pada peranti ini`],
+ [/^Ad · (.+)$/,(m,a)=>`Iklan · ${a}`],
+ [/^Your ads \((\d+)\)$/,(m,a)=>`Iklan anda (${a})`],
+ [/^Showing until (.+)$/,(m,a)=>`Dipaparkan sehingga ${i18nDate(a)}`],
+ [/^Ended (.+)$/,(m,a)=>`Tamat ${i18nDate(a)}`],
+ [/^(Top banner|Bottom banner|In-page banner|Menu sponsor|Page sponsor) · (ad|All pages|.+)$/,(m,a,b)=>`${lt(a)} · ${b==='ad'?'iklan':lt(b)}`],
  [/^Saved$/,()=>'Disimpan'],[/^KDH FC status saved$/,()=>'Status KDH FC disimpan'],
 ];
 function i18nDate(s){return s.replace(/\b(January|February|March|April|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,w=>I18N_MON[w]||w).replace(/\bPM\b/,'ptg').replace(/\bAM\b/,'pg')}

@@ -568,3 +568,37 @@ Your own squad, separate from the club's · saved on this device || Skuad anda s
 Your own squad, separate from the club's || Skuad anda sendiri, berasingan daripada skuad kelab
 Your team's name and logo || Nama dan logo pasukan anda
 The || Dokumen
+Ads || Iklan
+Add sponsor logos and banners || Tambah logo dan sepanduk penaja
+Add an ad || Tambah iklan
+＋ Add an ad || ＋ Tambah iklan
+＋ Add ad (admin) || ＋ Tambah iklan (pentadbir)
+＋ Add sponsor || ＋ Tambah penaja
+Edit ad || Sunting iklan
+Edit || Sunting
+Slot || Slot
+Page || Halaman
+Show this ad on || Paparkan iklan ini di
+All pages || Semua halaman
+Logo or banner image || Imej logo atau sepanduk
+No image yet || Belum ada imej
+Shrunk automatically to fit the slot (up to 728×300). || Dikecilkan secara automatik untuk muat dalam slot (hingga 728×300).
+Advertiser name || Nama pengiklan
+Link (optional) || Pautan (pilihan)
+Show until (optional) || Paparkan sehingga (pilihan)
+Save ad || Simpan iklan
+Remove ad || Buang iklan
+Ad saved || Iklan disimpan
+Ad removed || Iklan dibuang
+Add a logo or banner image first. || Tambah imej logo atau sepanduk dahulu.
+The link must start with https:// or http:// || Pautan mesti bermula dengan https:// atau http://
+Choose an image file (PNG, JPG or WebP). || Pilih fail imej (PNG, JPG atau WebP).
+Unnamed advertiser || Pengiklan tanpa nama
+Showing, no end date || Dipaparkan, tiada tarikh tamat
+Tip: you can also tap "＋ Add ad (admin)" on any empty slot while you browse the site. || Tip: anda juga boleh ketik "＋ Tambah iklan (pentadbir)" pada mana-mana slot kosong semasa melayari laman.
+No ads yet. Empty slots show "Ad space for sale". || Belum ada iklan. Slot kosong memaparkan "Ruang iklan untuk dijual".
+Good to know || Perlu tahu
+An ad set for "All pages" fills that slot on every page unless a page has its own ad. || Iklan untuk "Semua halaman" mengisi slot itu di setiap halaman kecuali halaman yang mempunyai iklan sendiri.
+When the end date passes, the slot goes back to "Ad space for sale" by itself. || Apabila tarikh tamat berlalu, slot kembali kepada "Ruang iklan untuk dijual" secara automatik.
+Ads are a picture and a link only. KDH FC does not track visitors for advertisers, so no cookie notice is needed. || Iklan hanyalah gambar dan pautan. KDH FC tidak menjejaki pelawat untuk pengiklan, jadi notis kuki tidak diperlukan.
+Keep images small and clear. Each ad is stored with the club data that every visitor loads. || Gunakan imej yang kecil dan jelas. Setiap iklan disimpan bersama data kelab yang dimuatkan oleh setiap pelawat.
