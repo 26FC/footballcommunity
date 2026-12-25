@@ -602,3 +602,17 @@ An ad set for "All pages" fills that slot on every page unless a page has its ow
 When the end date passes, the slot goes back to "Ad space for sale" by itself. || Apabila tarikh tamat berlalu, slot kembali kepada "Ruang iklan untuk dijual" secara automatik.
 Ads are a picture and a link only. KDH FC does not track visitors for advertisers, so no cookie notice is needed. || Iklan hanyalah gambar dan pautan. KDH FC tidak menjejaki pelawat untuk pengiklan, jadi notis kuki tidak diperlukan.
 Keep images small and clear. Each ad is stored with the club data that every visitor loads. || Gunakan imej yang kecil dan jelas. Setiap iklan disimpan bersama data kelab yang dimuatkan oleh setiap pelawat.
+Any size. It is converted to fit this slot exactly. || Sebarang saiz. Ia akan ditukar supaya muat tepat dalam slot ini.
+Style || Gaya
+Fit: show whole logo || Muat: papar seluruh logo
+Fill: crop to fill || Penuh: potong untuk memenuhi
+Background || Latar belakang
+Auto || Auto
+White || Putih
+Dark || Gelap
+Club green || Hijau kelab
+Preview at slot size || Pratonton mengikut saiz slot
+Upload the image again to change its style. || Muat naik imej sekali lagi untuk menukar gayanya.
+Could not convert the image. || Imej tidak dapat ditukar.
+Phone · 320×100 || Telefon · 320×100
+Desktop · 728×90 || Desktop · 728×90
